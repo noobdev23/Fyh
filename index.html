@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt to Equity Ratio Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+            color: #1a202c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .calculator-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid #e2e8f0;
+            background-color: #f7fafc;
+            color: #4a5568;
+            font-size: 1rem;
+        }
+        .btn-calculate {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            color: white;
+            background-color: #4299e1;
+            transition: background-color 0.2s;
+        }
+        .btn-calculate:hover {
+            background-color: #3182ce;
+        }
+        .result-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.375rem;
+            background-color: #e2e8f0;
+            text-align: center;
+            font-weight: 700;
+            color: #2d3748;
+            border: 1px solid #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-card">
+        <h1 class="text-2xl font-bold text-center mb-6">Calculate Debt to Equity Ratio</h1>
+        <div class="input-group">
+            <label for="liabilities" class="input-label">Total Liabilities ($):</label>
+            <input type="number" id="liabilities" class="input-field" placeholder="Enter total liabilities">
+        </div>
+        <div class="input-group">
+            <label for="equity" class="input-label">Total Shareholders' Equity ($):</label>
+            <input type="number" id="equity" class="input-field" placeholder="Enter total shareholders' equity">
+        </div>
+        <button id="calculateBtn" class="btn-calculate">Calculate Debt to Equity Ratio</button>
+        <div id="result" class="result-display">
+            Debt to Equity Ratio: 0.00:1
+        </div>
+    </div>
+
+    <script>
+        const liabilitiesInput = document.getElementById('liabilities');
+        const equityInput = document.getElementById('equity');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultDisplay = document.getElementById('result');
+
+        calculateBtn.addEventListener('click', () => {
+            const liabilities = parseFloat(liabilitiesInput.value);
+            const equity = parseFloat(equityInput.value);
+
+            if (isNaN(liabilities) || isNaN(equity)) {
+                resultDisplay.textContent = 'Please enter valid numbers.';
+                return;
+            }
+
+            if (equity === 0) {
+                resultDisplay.textContent = 'Debt to Equity Ratio: Undefined (Equity is zero)';
+                return;
+            }
+
+            const ratio = liabilities / equity;
+            resultDisplay.textContent = `Debt to Equity Ratio: ${ratio.toFixed(2)}:1`;
+        });
+    </script>
+</body>
+</html>
